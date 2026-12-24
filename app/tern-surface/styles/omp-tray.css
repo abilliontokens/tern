@@ -418,7 +418,7 @@
 			left: 0;
 			bottom: 0;
 			width: 20px;
-			height: 16px;
+			height: var(--sf-tray-tuck, 16px);
 			background-color: var(--row-cur);
 			box-shadow: inset -1px 0 0 var(--l1);
 			pointer-events: none;

@@ -1106,6 +1106,7 @@
 	:scope .sf-col[data-role='omp.tray']:not(.closed, .tier-dots, .phone) {
 		margin-bottom: 0;
 		padding-bottom: 0;
+		--sf-tray-tuck: 0px;
 		box-shadow:
 			inset 1px 0 0 var(--sf-tray-ring),
 			inset -1px 0 0 var(--sf-tray-ring),
