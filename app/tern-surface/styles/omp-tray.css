@@ -409,8 +409,19 @@
 		/* the bar's plate runs to the tray's foot: through the lane under the cards (the bar's own
 		   height) and the 16px tucked behind the composer (the tray's ::after), which show around
 		   the composer's rounded corner */
+		/* a skin that rings the tray (Spine, Console) sets --sf-tray-edge(-b) so the bar sits inside
+		   the ring instead of painting over it, its corners (--sf-tray-main-r) following the tray's */
+		.sf-tray-main {
+			left: var(--sf-tray-edge, 0px);
+			top: var(--sf-tray-edge, 0px);
+			width: calc(var(--sf-tray-main-w) - var(--sf-tray-edge, 0px));
+			border-radius: var(--sf-tray-main-r, 0);
+		}
 		&.tier-full .sf-tray-main {
-			height: 78px;
+			height: calc(78px - var(--sf-tray-edge, 0px) - var(--sf-tray-edge-b, 0px));
+		}
+		&.peek .sf-tray-main {
+			border-radius: 0;
 		}
 		&.tier-full:not(.closed, .empty)::after {
 			content: '';
