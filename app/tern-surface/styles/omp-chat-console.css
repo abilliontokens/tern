@@ -1300,6 +1300,7 @@
 		/* the MAIN bar sits inside the ring, a pixel clear of it on the left, top and bottom */
 		--sf-tray-edge: 2px;
 		--sf-tray-edge-b: 2px;
+		--sf-tray-main-r: 3px 0 0 3px;
 	}
 	/* an extension's widget over the composer (autoresearch's status line or card) keeps the
 	   transcript's measure: its text starts and ends with the chat's */
