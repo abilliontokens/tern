@@ -27,6 +27,10 @@ versions (`src/changelog.rs`).
 - Fast terminal output uses a fifth to a third less CPU, and output full of links almost 90% less
 - Text, emoji and blurred panels use less video memory, and long formatted text wraps to a new width faster
 
+#### omp & agent chats
+
+- On the main session the agents tray highlights its Main tab instead of the first subagent's card
+
 ### Fixed
 
 - Links in scrollback could open another address after the window was resized while new links kept coming
