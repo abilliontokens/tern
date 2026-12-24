@@ -1285,13 +1285,13 @@
 		max-width: calc(min(100%, 1040px) - var(--cn-gut));
 		margin: 0 0 6px calc(max(0px, (100% - 1040px) / 2) + var(--cn-gut));
 	}
-	/* the tray (omp-tray.css) on the transcript's measure, square-cornered like the prompt's box,
-	   ending over it instead of tucking behind its line; the activity line floats above it as
-	   without a tray */
+	/* the tray (omp-tray.css) as wide as the prompt's box (12px proud of the transcript's text),
+	   square-cornered like it, ending over it instead of tucking behind its line; the activity line
+	   floats above it as without a tray */
 	:scope.sf-dock .sf-col[data-role='omp.tray'] {
 		box-sizing: border-box;
-		width: calc(min(100%, 1040px) - var(--cn-gut));
-		margin: 0 0 6px calc(max(0px, (100% - 1040px) / 2) + var(--cn-gut));
+		width: calc(min(100%, 1040px) - var(--cn-gut) + 12px);
+		margin: 0 0 6px calc(max(0px, (100% - 1040px) / 2) + var(--cn-gut) - 12px);
 		padding-bottom: 0;
 		border-radius: 4px;
 		backdrop-filter: none;
