@@ -17,7 +17,7 @@ versions (`src/changelog.rs`).
 
 #### Windows
 
-- With G-Sync or another variable refresh rate, displays could flicker and the mouse stutter while a Tern window had focus, most visibly after dragging it
+- With G-Sync or another variable refresh rate, Material set to Solid and VSync on, displays could flicker and the mouse stutter while a Tern window had focus, most visibly after dragging it
 
 ## 1.0.4
 
