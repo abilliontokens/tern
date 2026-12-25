@@ -1,8 +1,9 @@
 //! Windows' presentation ([`Surface`]): a flip-model swapchain made for
 //! composition, on a `DirectComposition` visual over the window's client
 //! area, below its child windows (web views), with premultiplied alpha
-//! unless the configuration is opaque. Frames are paced by the swapchain's
-//! frame latency waitable object; presenting is part of
+//! unless the configuration is opaque and presents without vsync
+//! ([`Pacing::Immediate`]). Frames are paced by the swapchain's frame
+//! latency waitable object; presenting is part of
 //! [`Device::submit`](crate::gpu::backend::Device::submit).
 //!
 //! Where composition fails (no `DirectComposition` device, target or
@@ -475,7 +476,14 @@ impl backend::Surface<Direct3D11> for Surface {
 		if self.swap.as_ref().is_some_and(|swap| swap.config == config) {
 			return Ok(());
 		}
-		let alpha = if config.opaque || self.composition.is_none() {
+		// An opaque window's frames are opaque in either mode, but DWM flips
+		// an alpha-ignoring chain straight to the display. While such a window
+		// has the focus, a variable refresh rate display follows its uneven
+		// presents, whatever their sync interval or tearing flags: it flickers
+		// and the mouse pointer stutters, starting anew after each move of the
+		// window. DWM composes a premultiplied chain at the display's own rate.
+		let direct = config.opaque && config.pacing == Pacing::Immediate;
+		let alpha = if direct || self.composition.is_none() {
 			DXGI_ALPHA_MODE_IGNORE
 		} else {
 			DXGI_ALPHA_MODE_PREMULTIPLIED

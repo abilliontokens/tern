@@ -13,6 +13,12 @@ versions (`src/changelog.rs`).
 
 ## Unreleased
 
+### Fixed
+
+#### Windows
+
+- With G-Sync or another variable refresh rate, displays could flicker and the mouse stutter while a Tern window had focus, most visibly after dragging it
+
 ## 1.0.4
 
 ### Added
