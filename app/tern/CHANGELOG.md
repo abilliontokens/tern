@@ -13,6 +13,18 @@ versions (`src/changelog.rs`).
 
 ## Unreleased
 
+### Changed
+
+#### omp & agent chats
+
+- Console chats follow Chat width (Settings › Appearance › Programs) and no longer show triple-backtick fences around commands, code and diagrams
+
+### Fixed
+
+#### omp & agent chats
+
+- On the main session, the Agents tray highlighted the first subagent's card instead of its Main tab
+
 ## 1.1.0
 
 ### Added
