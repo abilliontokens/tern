@@ -70,7 +70,7 @@ versions (`src/changelog.rs`).
 
 #### Browser blocks
 
-- **Tern for localhost**: send other sites to your default browser (Settings › General › Links) or drag a link from another app into the current tab
+- **Tern for localhost**: open `localhost` in Tern and other sites in your default browser (Settings › General › Links), or drag links into a browser tab
 - **Proxy**: load web pages through an HTTP or SOCKS5 proxy (Settings › General › Browser; macOS without ABKit, and Linux)
 
 #### Plugins
@@ -169,13 +169,13 @@ versions (`src/changelog.rs`).
 
 - **Hibernate idle panes** could stop a running omp helper or background job, lose your place in a chat or leave you at a bare shell
 - An ACP chat could disappear while its agent was running, and typing in omp could stop working after a click outside the composer
-- Prompts typed after an agent exited are now sent when it restarts instead of being lost
-- In Claude and Codex, `/clear` failed to start a new chat
+- A prompt typed after an agent exited was lost; it is now sent once the agent restarts
+- On the main session, the Agents tray highlighted the first subagent's card instead of its Main tab; finished agents now share a narrow count bar
+- `/clear` did not start a new chat in Claude and Codex chats
 - Going back to an earlier prompt could make the agent forget tool results and attachments or reset Antigravity's model and thinking level
 - Long chats, drafts, thoughts and Work Tape timelines could freeze the window, and deeply nested tool calls could crash an ACP chat
 - Reopening Copilot or Antigravity chats lost flags such as `--sandbox`; Antigravity also lost message times and token counts
 - Codex's questions appeared twice, and long questions from omp extensions could push Yes and No out of view
-- On the main session, the Agents tray highlighted the first subagent's card instead of its Main tab; finished agents now share a narrow count bar
 - Console chats ignored Chat width (Settings › Appearance › Programs) and showed triple-backtick fences around commands, code and diagrams
 - omp could start in plain text in tmux or after a restart that restored many panes
 - Closing a chat during installation could break later chats with that agent; Restart now reinstalls a missing adapter
